@@ -31,6 +31,8 @@ def ic(k): return f'<div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke=
 
 WA_SYM = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></symbol></svg>'
 
+SITE = "https://rkmarket.es/"
+LDJSON = '''<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"RK Market Locutorio","url":"https://rkmarket.es/","image":"https://rkmarket.es/img/fachada.jpg","logo":"https://rkmarket.es/img/logo.png","telephone":"+34653407966","email":"rkmarket28300@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Calle de Stuart, 152, Local 5","postalCode":"28300","addressLocality":"Aranjuez","addressRegion":"Madrid","addressCountry":"ES"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:30","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"15:00","closes":"22:00"}],"sameAs":["https://www.instagram.com/rkmarket_aranjuez/"]}</script>'''
 def page(fname, title, desc, search, body):
     nav = "".join(f'<a href="{h}">{t}</a>' for h, t in NAV)
     html = f'''<!DOCTYPE html>
@@ -41,6 +43,16 @@ def page(fname, title, desc, search, body):
 <title>{title}</title>
 <meta name="claude:search" content="{search}">
 <meta name="description" content="{desc}">
+<link rel="canonical" href="{SITE}{'' if fname=='index.html' else fname}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="RK Market Aranjuez">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{SITE}{'' if fname=='index.html' else fname}">
+<meta property="og:image" content="{SITE}img/fachada.jpg">
+<meta name="twitter:card" content="summary_large_image">
+{LDJSON if fname=='index.html' else ''}
 <link rel="icon" href="img/favicon.png">
 <link rel="stylesheet" href="site.css">
 </head>
