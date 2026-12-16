@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Condiciones de venta de recargas online · RK Market Aranjuez</title>
+<meta name="claude:search" content="Condiciones de venta de las recargas de móvil que se piden y pagan en la web de RK Market Aranjuez: quién vende, precio, pago, plazo, errores en el número, desistimiento, devoluciones y reclamaciones.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="legal.css">
+</head>
+<body>
+<header><a href="index.html"><img src="img/logo.png" alt="">RK Market Aranjuez</a></header>
+<main>
+<h1>Condiciones de venta de recargas online</h1>
+<p class="upd">Última actualización: diciembre de 2026</p>
+<p>Estas condiciones se aplican a las recargas de saldo y bonos de móvil que pides y pagas en esta web. Las recargas que compras en la tienda se rigen por lo que se acuerde en el mostrador.</p>
+
+<h2>1. Quién te vende</h2>
+<p>RK Market, nombre comercial de GLOBAL RIKTEZ, S.L., con CIF B94199080. Calle de Stuart, 152, Local 5, 28300 Aranjuez (Madrid). Teléfono y WhatsApp: 653 40 79 66. Correo: <a href="mailto:rkmarket28300@gmail.com">rkmarket28300@gmail.com</a>.</p>
+
+<h2>2. Qué compras</h2>
+<p>Un servicio: hacemos por ti, en la tienda, la recarga de saldo o el bono que eliges para el número de móvil español que nos indicas, a través de nuestro proveedor de recargas. El saldo o bono lo presta tu operador, con sus propias condiciones.</p>
+
+<h2>3. Precio</h2>
+<p>El precio es el importe de la recarga más, en su caso, los gastos de gestión, que siempre se muestran en el resumen antes de pagar. Todos los precios incluyen los impuestos aplicables.</p>
+
+<p><strong>Bonos.</strong> Los bonos y precios que mostramos son los que publica cada operador en la fecha que indicamos, y el operador puede cambiarlos. Si al hacer la recarga el bono que elegiste ha cambiado de precio o ya no existe, te avisamos antes de hacer nada y tú decides: otro bono, la diferencia o la devolución completa. Si eliges «Solo saldo», recuerda que el saldo por sí solo no incluye internet: tendrás que activar un bono con él.</p>
+
+<h2>4. Cómo se paga</h2>
+<p>Con tarjeta, Bizum, Apple Pay o Google Pay, a través de la pasarela segura de nuestro banco. Nosotros no vemos ni guardamos los datos de tu tarjeta. Tu banco puede pedirte que confirmes el pago en su app (autenticación reforzada).</p>
+
+<h2>5. Cuándo se hace la recarga</h2>
+<p>Hacemos la recarga a mano en cuanto recibimos el pago, normalmente en menos de 15 minutos dentro del horario de la tienda (de lunes a sábado de 9:30 a 22:00 y domingos de 15:00 a 22:00). Si pagas fuera de ese horario, la hacemos en cuanto abrimos. Te avisamos por WhatsApp cuando esté hecha.</p>
+
+<h2>6. Revisa bien el número</h2>
+<p>Tú eres responsable de que el operador y el número sean correctos. Por eso te pedimos escribir el número dos veces. Si nos avisas de un error antes de que hagamos la recarga, lo corregimos o te devolvemos el dinero. Una vez hecha, el operador no permite deshacerla, y no podemos devolver el importe de una recarga hecha al número que nos diste.</p>
+
+<h2>7. Derecho de desistimiento</h2>
+<p>Como es una contratación a distancia, en general tendrías 14 días naturales para desistir. Pero, para hacer la recarga en el momento, antes de pagar te pedimos que solicites expresamente que la hagamos en cuanto recibamos el pago y que reconozcas que, una vez hecha, pierdes el derecho de desistimiento, según el artículo 103 a) del texto refundido de la Ley General para la Defensa de los Consumidores y Usuarios (Real Decreto Legislativo 1/2007).</p>
+<p>Mientras no hayamos hecho la recarga, puedes cancelarla escribiéndonos por WhatsApp y te devolvemos todo lo que pagaste.</p>
+
+<h2>8. Si no podemos hacer la recarga</h2>
+<p>Si no podemos hacerla (por ejemplo, el operador la rechaza o no está disponible), te avisamos y te devolvemos el importe completo por el mismo medio de pago, como máximo en 14 días naturales desde que te avisamos.</p>
+
+<h2>9. Datos personales</h2>
+<p>Usamos tu nombre, tu WhatsApp y el número a recargar solo para hacer la recarga, avisarte y cumplir nuestras obligaciones contables. Más información en la <a href="privacidad.html">Política de privacidad</a>.</p>
+
+<h2>10. Reclamaciones</h2>
+<p>Para cualquier problema, escríbenos al 653 40 79 66 o ven a la tienda. Tenemos hojas de reclamaciones a tu disposición. También puedes dirigirte a la Oficina Municipal de Información al Consumidor de Aranjuez o a la Dirección General de Consumo de la Comunidad de Madrid.</p>
+
+<h2>11. Ley aplicable</h2>
+<p>Estas condiciones se rigen por la ley española. Si eres consumidor, en caso de conflicto serán competentes los juzgados de tu domicilio.</p>
+</main>
+<nav class="legal"><a href="index.html">Volver a la web</a><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a></nav>
+</body>
+</html>

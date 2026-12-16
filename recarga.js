@@ -1,10 +1,11 @@
 /* RK Market: recarga online (página de recargas).
-   Con RK.recarga.demo = true el pago es simulado y no se cobra nada.
-   Para cobrar de verdad hace falta el TPV virtual de BBVA (Redsys) y un pequeño
+   Ahora la recarga se pide por WhatsApp y se paga por Bizum a mano.
+   La versión con pago online está guardada en pago-online-desactivado/ (ver NOTAS.md).
+   Para cobrar online hace falta el TPV virtual del banco (Redsys) y un pequeño
    servidor que firme cada pago y reciba el aviso del banco. */
 (()=>{
 const $=id=>document.getElementById(id);
-const CFG=RK.recarga||{demo:true,comision:0,importes:[5,10,15,20,25,30,50],min:5,max:100};
+const CFG=RK.recarga||{comision:0,importes:[5,10,15,20,25,30,50],min:5,max:100};
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const eur=v=>v.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
 const wa=t=>`https://wa.me/${RK.wa}?text=${encodeURIComponent(t)}`;
@@ -67,7 +68,7 @@ function sum(){const {e,d,op}=check();const total=S.imp+(CFG.comision||0);
  $('sOp').textContent=op||'—';$('sNum').textContent=d?fmtNum(d):'—';
  const tipoTxt=S.tipo==='bono'?(S.bi>=0?'Bono '+bName(bonosOf(S.op)[S.bi]):'Bono'+($('rcBono').value.trim()?': '+$('rcBono').value.trim():'')):'Solo saldo';$('sTipo').textContent=tipoTxt;
  $('sImp').textContent=S.imp?eur(S.imp):'—';$('sCom').textContent=eur(CFG.comision||0);$('sTot').textContent=S.imp?eur(total):'—';
- $('rcPay').innerHTML=`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Pagar ${S.imp?eur(total):''}${CFG.demo?' <small>demo</small>':''}`;
+ $('rcPay').innerHTML=`<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><use href="#wa"/></svg>Enviar solicitud por WhatsApp`;
  document.querySelectorAll('[data-err]').forEach(x=>{const m=tried?e[x.dataset.err]:'';x.textContent=m||'';x.hidden=!m});
  const st={op:!e.op,num:!e.num&&!e.num2,imp:!e.imp&&!e.bono&&S.imp>0,pay:false};let cur=false;
  document.querySelectorAll('#rcStepper li').forEach(li=>{const k=li.dataset.s,ok=st[k];li.classList.toggle('done',ok);li.classList.toggle('cur',!ok&&!cur);if(!ok)cur=true});
@@ -78,27 +79,13 @@ paintOps();paintBonos();sum();
 function openNow(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
  const g=t=>p.find(x=>x.type===t).value,m=+g('hour')*60+ +g('minute'),sun=g('weekday')==='Sun';return m>=(sun?900:570)&&m<1320}
 
-const dlg=$('rcDlg');let order=null;
+const dlg=$('rcDlg');
 $('rcForm').addEventListener('submit',ev=>{ev.preventDefault();tried=true;const r=sum();
  const first=Object.keys(r.e)[0];if(first){const x=document.querySelector(`[data-err="${first}"]`);x&&x.scrollIntoView({behavior:'smooth',block:'center'});return}
- order={id:'RK-'+Date.now().toString(36).toUpperCase().slice(-6),op:r.op,pais:S.pa.n,num:fmtNum(r.d),tipo:S.tipo==='bono'?(S.bi>=0?'BONO '+bName(bonosOf(S.op)[S.bi])+' (dejar activado)':'BONO: '+$('rcBono').value.trim()+' (dejar activado)'):'Solo saldo',imp:S.imp,total:r.total,nom:$('rcNom').value.trim(),tel:$('rcTel').value.trim(),hora:new Date().toLocaleString('es-ES',{timeZone:'Europe/Madrid',dateStyle:'short',timeStyle:'short'})};
- $('pgAmt').textContent=eur(order.total);$('pgRef').textContent=order.id;
- show('pg');dlg.showModal()});
-function show(k){dlg.querySelectorAll('[data-v]').forEach(x=>x.hidden=x.dataset.v!==k)}
-dlg.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b){if(e.target===dlg)dlg.close();return}
- const a=b.dataset.act;
- if(a==='close')dlg.close();
- if(a==='ko'){show('ko')}
- if(a==='retry'){show('pg')}
- if(!order&&(a==='ok'||a==='done'))return;
- if(a==='ok'){const o=order;
-  $('okId').textContent=o.id;
-  $('okWhen').textContent=openNow()?'La hacemos ahora: normalmente en menos de 15 minutos.':'Ahora estamos cerrados. La hacemos en cuanto abramos y te avisamos.';
-  const shop=`🔔 NUEVA RECARGA PAGADA ${o.id}\nOperador: ${o.op}\nNúmero: ${o.num}\n${o.tipo}\nImporte: ${eur(o.imp)} · Cobrado: ${eur(o.total)}\nCliente: ${o.nom} · WhatsApp ${o.tel}\nPagado: ${o.hora}`;
-  $('okShop').textContent=shop;$('okShopWa').href=wa(shop);
-  $('okSteps').innerHTML='<li class="done">Pago recibido</li><li class="cur">Haciendo tu recarga</li><li>Recarga hecha</li>';
-  $('okClient').hidden=true;show('ok')}
- if(a==='done'){const o=order;$('okSteps').innerHTML='<li class="done">Pago recibido</li><li class="done">Haciendo tu recarga</li><li class="done">Recarga hecha</li>';
-  $('okClientTxt').textContent=`✅ Hola ${o.nom}, tu recarga ${o.id} está hecha.\n${o.op} ${o.num} · ${o.tipo.replace(' (dejar activado)','').replace(/^BONO/,'Bono')} · ${eur(o.imp)}\nGracias por confiar en RK Market.`;$('okClient').hidden=false}
-});
+ const tipo=S.tipo==='bono'?(S.bi>=0?'Bono '+bName(bonosOf(S.op)[S.bi])+' (dejar activado)':'Bono: '+$('rcBono').value.trim()+' (dejar activado)'):'Solo saldo';
+ const msg=`Hola RK Market, quiero hacer una recarga:\nOperador: ${r.op}\nNúmero: ${fmtNum(r.d)}\n${tipo}\nImporte: ${eur(r.total)}\nNombre: ${$('rcNom').value.trim()}\nMi WhatsApp: ${$('rcTel').value.trim()}\nAcepto las condiciones de venta y pido la recarga en cuanto recibáis mi pago por Bizum.`;
+ $('okShop').textContent=msg;$('okShopWa').href=wa(msg);
+ $('okWhen').textContent=openNow()?'Estamos abiertos: te contestamos enseguida.':'Ahora estamos cerrados: te contestamos en cuanto abramos.';
+ dlg.showModal()});
+dlg.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b){if(e.target===dlg)dlg.close();return}if(b.dataset.act==='close')dlg.close()});
 })();

@@ -1,0 +1,108 @@
+# ---------- RECARGAS ----------
+page("recargas.html", "Recargas y tarjetas SIM en Aranjuez · DIGI · RK Market",
+ "Recarga tu móvil online con bono de internet, de todos los operadores de España. SIM DIGI y tarjetas regalo en RK Market, Calle Stuart 152, Aranjuez.",
+ "Página de recargas de RK Market: recarga online con bono o saldo, y tarjetas SIM DIGI y tarjetas regalo en la tienda.",
+f'''{phero("Recargas y SIM", 'Tu móvil, <span class="g">siempre con internet.</span>', "Recarga tu bono de cualquier operador de España desde aquí, sin venir, o en la tienda. También tarjetas SIM DIGI y tarjetas regalo.", "fachada.jpg", "Fachada de RK Market en la Calle Stuart", '<a class="btn b-dark" href="#online">Recargar ahora</a><a class="btn b-line" href="#sim">Comprar una SIM</a>')}
+<section id="online" class="rc-sec">
+  <div class="wrap">
+    <div class="rc-intro">
+      <span class="rc-kicker"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>RK Pay · Recarga online</span>
+      <h2>Recarga tu móvil <span class="g">en 1 minuto.</span></h2>
+      <p class="lead">Pagas aquí con Bizum o tarjeta, nosotros hacemos la recarga y te avisamos por WhatsApp. Todos los operadores de España.</p>
+      <ul class="rc-trust"><li>Pago seguro del banco</li><li>Aviso por WhatsApp</li><li>Si no se hace, te devolvemos todo</li></ul>
+    </div>
+    <div class="rc-app">
+      <div class="rc-bar">
+        <span class="rc-brand"><img src="img/logo.png" alt="" width="30" height="30">RK Pay</span>
+        <ol class="rc-stepper" id="rcStepper" aria-label="Pasos"><li data-s="op">Operador</li><li data-s="num">Número</li><li data-s="imp">Bono</li><li data-s="pay">Pagar</li></ol>
+        <span class="rc-lock"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Seguro</span>
+      </div>
+      <p class="demo-note" role="note"><b>Modo demostración:</b> pruébalo entero; el pago es simulado y no se cobra nada.</p>
+    <form class="rc" id="rcForm" novalidate>
+      <div class="rc-main">
+        <fieldset class="rc-f"><legend><i>1</i>Operador</legend>
+          <div class="rc-ops" id="rcOps" role="group" aria-label="Operador"></div>
+          <label id="rcOtroW" hidden>¿Qué operador?<input id="rcOtro" autocomplete="off"></label>
+          <p class="rc-err" data-err="op" hidden></p>
+        </fieldset>
+        <fieldset class="rc-f"><legend><i>2</i>Número a recargar</legend>
+          <div class="fgrid">
+            <label>Número<span class="rc-tel"><b id="rcPre">+34</b><input id="rcNum" inputmode="tel" autocomplete="off"></span><span class="rc-err" data-err="num" hidden></span></label>
+            <label>Repite el número<span class="rc-tel"><b>✓</b><input id="rcNum2" inputmode="tel" autocomplete="off" onpaste="return false"></span><span class="rc-err" data-err="num2" hidden></span></label>
+          </div>
+          <p class="rc-hint">Revísalo bien: una recarga hecha a un número equivocado no se puede deshacer.</p>
+        </fieldset>
+        <fieldset class="rc-f"><legend><i>3</i>Elige tu bono</legend>
+          <div class="rc-tipo" id="rcTipo" role="group" aria-label="Bono o saldo"><button type="button" data-t="bono" aria-pressed="true"><b>Bono</b><small>Internet y llamadas</small></button><button type="button" data-t="saldo" aria-pressed="false"><b>Solo saldo</b><small>Dinero en la línea, sin internet</small></button></div>
+          <div class="rc-info" id="rcInfoBono"><b>¿Saldo o bono?</b> El <b>bono</b> es lo que te da internet (GB) y llamadas durante 28 o 30 días. El <b>saldo</b> es solo dinero en tu línea: si recargas saldo y no activas un bono, <b>te quedas sin internet</b>. Con el bono, pagas su precio y te lo dejamos activado.</div>
+          <div class="rc-bonos" id="rcBonos" role="group" aria-label="Bonos del operador"></div>
+          <p class="rc-hint" id="rcBonosHint">Elige primero el operador para ver sus bonos.</p>
+          <label id="rcBonoW" hidden>¿Qué bono quieres?<input id="rcBono" placeholder="Ej.: bono de 15 € con 100 GB"><span class="rc-err" data-err="bono" hidden></span></label>
+          <div class="rc-warn" id="rcWarn" hidden>⚠️ <b>Ojo: el saldo solo no te da internet.</b> Para tener datos tendrás que activar un bono con ese saldo (en la app de tu operador o llamando a su número). Si lo que quieres es internet, elige <button type="button" class="rc-link" data-t="bono">Bono</button>.</div>
+          <div id="rcAmtW">
+            <div class="rc-amts" id="rcImps" role="group" aria-label="Importe"></div>
+            <label class="rc-other">Otro importe (€)<input id="rcImp" type="number" inputmode="decimal" step="1" placeholder="Ej.: 12"></label>
+          </div>
+          <p class="rc-err" data-err="imp" hidden></p>
+          <p class="rc-fecha" id="rcFecha"></p>
+        </fieldset>
+        <fieldset class="rc-f"><legend><i>4</i>Tus datos para avisarte</legend>
+          <div class="fgrid">
+            <label>Tu nombre<input id="rcNom" autocomplete="given-name"><span class="rc-err" data-err="nom" hidden></span></label>
+            <label>Tu WhatsApp<input id="rcTel" inputmode="tel" autocomplete="tel" placeholder="Te mandamos ahí la confirmación"><span class="rc-err" data-err="tel" hidden></span></label>
+          </div>
+        </fieldset>
+      </div>
+      <aside class="rc-sum" aria-label="Resumen">
+        <h3>Tu recarga</h3>
+        <dl><div><dt>Operador</dt><dd id="sOp">—</dd></div><div><dt>Número</dt><dd id="sNum">—</dd></div><div><dt>Recarga</dt><dd id="sTipo">Saldo</dd></div><div><dt>Importe</dt><dd id="sImp">—</dd></div><div><dt>Gastos de gestión</dt><dd id="sCom">—</dd></div><div class="tot"><dt>Total a pagar</dt><dd id="sTot">—</dd></div></dl>
+        <label class="chk"><input type="checkbox" id="rcAcepto"><span>He leído y acepto las <a href="condiciones.html" target="_blank">condiciones de venta</a> y la <a href="privacidad.html" target="_blank">política de privacidad</a>.</span></label>
+        <p class="rc-err" data-err="acepto" hidden></p>
+        <label class="chk"><input type="checkbox" id="rcYa"><span>Pido que hagáis la recarga en cuanto se reciba el pago. Sé que, una vez hecha, <b>pierdo el derecho de desistimiento</b> (art. 103 a de la Ley de Consumidores).</span></label>
+        <p class="rc-err" data-err="ya" hidden></p>
+        <button class="rc-pay" id="rcPay" type="submit">Pagar</button>
+        <div class="rc-marks" aria-label="Formas de pago"><span class="pm bizum">bizum</span><span class="pm visa">VISA</span><span class="pm mc"><i></i><i></i></span><span class="pm apay">Apple Pay</span><span class="pm gpay">G Pay</span></div>
+        <p class="rc-secure"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Pago protegido por la pasarela de BBVA (Redsys) con verificación de tu banco. No vemos los datos de tu tarjeta.</p>
+      </aside>
+    </form>
+    </div>
+  </div>
+</section>
+<dialog class="rc-dlg" id="rcDlg" aria-label="Pago">
+  <div data-v="pg">
+    <p class="demo-tag">Pasarela de prueba · no se cobra nada</p>
+    <h3>Pagar <span id="pgAmt"></span></h3>
+    <p class="muted">Referencia <b id="pgRef"></b> · RK Market</p>
+    <div class="pg-m"><span>Bizum</span><span>Tarjeta</span><span>Apple Pay / Google Pay</span></div>
+    <p class="muted">En la web real aquí se abre la página segura del banco y confirmas con tu app.</p>
+    <div class="ctas"><button class="btn b-dark" data-act="ok">Simular pago aceptado</button><button class="btn b-line" data-act="ko">Simular pago rechazado</button></div>
+  </div>
+  <div data-v="ko" hidden>
+    <h3>El pago no se ha completado</h3>
+    <p class="muted">No se ha cobrado nada y no haremos la recarga. Puedes intentarlo de nuevo o escribirnos.</p>
+    <div class="ctas"><button class="btn b-dark" data-act="retry">Intentar otra vez</button><button class="btn b-line" data-act="close">Cerrar</button></div>
+  </div>
+  <div data-v="ok" hidden>
+    <div class="rc-ok"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div>
+    <h3>¡Pago recibido!</h3>
+    <p class="muted">Pedido <b id="okId"></b>. <span id="okWhen"></span></p>
+    <ol class="rc-steps" id="okSteps"></ol>
+    <details class="rc-shop"><summary>Así le llega el aviso a la tienda</summary><pre id="okShop"></pre><a class="btn b-wa sm" id="okShopWa" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Probar el aviso por WhatsApp</a></details>
+    <div class="ctas"><button class="btn b-line" data-act="done">Simular: la tienda marca la recarga como hecha</button></div>
+    <div id="okClient" hidden><p class="muted">Mensaje que recibe el cliente:</p><pre id="okClientTxt"></pre></div>
+    <div class="ctas"><button class="btn b-dark" data-act="close">Cerrar</button></div>
+  </div>
+</dialog>
+<section id="sim" style="padding-top:0">
+  <div class="wrap">
+    <h2>Tarjetas SIM <span class="g">y tarjetas regalo</span></h2>
+    <p class="lead">Estas se compran en la tienda. Te contamos qué traer para que lo hagas en un solo viaje.</p>
+    <div class="grid3" style="margin-top:28px">
+      <div class="card box">{ic("sim")}<h3>Tarjeta SIM DIGI</h3><ul class="check"><li>Trae tu DNI, NIE o pasaporte en vigor</li><li>Te la activamos en el momento</li><li>Si quieres conservar tu número, trae también los datos de tu compañía actual</li></ul></div>
+      <div class="card box">{ic("gift")}<h3>Tarjetas regalo</h3><p>Tarjetas regalo y prepago para tus plataformas favoritas. Pregúntanos cuáles tenemos hoy.</p></div>
+      <div class="card box">{ic("phone")}<h3>Recarga en la tienda</h3><p>Si prefieres venir, te hacemos la recarga en el mostrador al momento, de cualquier operador de España.</p></div>
+    </div>
+    <div class="ctas" style="margin-top:22px"><a class="btn b-dark" href="{DIR}">Cómo llegar</a>{wabtn("Hola RK Market, ¿tenéis tarjetas SIM o tarjetas regalo disponibles?", "Preguntar disponibilidad")}</div>
+  </div>
+</section>''')
+print("ok")

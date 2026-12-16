@@ -425,18 +425,16 @@ f'''{phero("Recargas y SIM", 'Tu móvil, <span class="g">siempre con internet.</
 <section id="online" class="rc-sec">
   <div class="wrap">
     <div class="rc-intro">
-      <span class="rc-kicker"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>RK Pay · Recarga online</span>
+      <span class="rc-kicker"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Recarga sin venir a la tienda</span>
       <h2>Recarga tu móvil <span class="g">en 1 minuto.</span></h2>
-      <p class="lead">Pagas aquí con Bizum o tarjeta, nosotros hacemos la recarga y te avisamos por WhatsApp. Todos los operadores de España.</p>
-      <ul class="rc-trust"><li>Pago seguro del banco</li><li>Aviso por WhatsApp</li><li>Si no se hace, te devolvemos todo</li></ul>
+      <p class="lead">Elige tu recarga y nos la mandas por WhatsApp. Te contestamos con el importe para pagar por Bizum y, en cuanto lo recibimos, te la hacemos y te avisamos.</p>
+      <ul class="rc-trust"><li>Pagas por Bizum</li><li>Aviso por WhatsApp</li><li>Si no se puede hacer, te devolvemos todo</li></ul>
     </div>
     <div class="rc-app">
       <div class="rc-bar">
-        <span class="rc-brand"><img src="img/logo.png" alt="" width="30" height="30">RK Pay</span>
-        <ol class="rc-stepper" id="rcStepper" aria-label="Pasos"><li data-s="op">Operador</li><li data-s="num">Número</li><li data-s="imp">Bono</li><li data-s="pay">Pagar</li></ol>
-        <span class="rc-lock"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Seguro</span>
+        <span class="rc-brand"><img src="img/logo.png" alt="" width="30" height="30">RK Market</span>
+        <ol class="rc-stepper" id="rcStepper" aria-label="Pasos"><li data-s="op">Operador</li><li data-s="num">Número</li><li data-s="imp">Bono</li><li data-s="pay">Enviar</li></ol>
       </div>
-      <p class="demo-note" role="note"><b>Modo demostración:</b> pruébalo entero; el pago es simulado y no se cobra nada.</p>
     <form class="rc" id="rcForm" novalidate>
       <div class="rc-main">
         <fieldset class="rc-f"><legend><i>1</i>Operador</legend>
@@ -477,40 +475,23 @@ f'''{phero("Recargas y SIM", 'Tu móvil, <span class="g">siempre con internet.</
         <dl><div><dt>Operador</dt><dd id="sOp">—</dd></div><div><dt>Número</dt><dd id="sNum">—</dd></div><div><dt>Recarga</dt><dd id="sTipo">Saldo</dd></div><div><dt>Importe</dt><dd id="sImp">—</dd></div><div><dt>Gastos de gestión</dt><dd id="sCom">—</dd></div><div class="tot"><dt>Total a pagar</dt><dd id="sTot">—</dd></div></dl>
         <label class="chk"><input type="checkbox" id="rcAcepto"><span>He leído y acepto las <a href="condiciones.html" target="_blank">condiciones de venta</a> y la <a href="privacidad.html" target="_blank">política de privacidad</a>.</span></label>
         <p class="rc-err" data-err="acepto" hidden></p>
-        <label class="chk"><input type="checkbox" id="rcYa"><span>Pido que hagáis la recarga en cuanto se reciba el pago. Sé que, una vez hecha, <b>pierdo el derecho de desistimiento</b> (art. 103 a de la Ley de Consumidores).</span></label>
+        <label class="chk"><input type="checkbox" id="rcYa"><span>Pido que hagáis la recarga en cuanto recibáis mi pago. Sé que, una vez hecha, <b>pierdo el derecho de desistimiento</b> (art. 103 a de la Ley de Consumidores).</span></label>
         <p class="rc-err" data-err="ya" hidden></p>
-        <button class="rc-pay" id="rcPay" type="submit">Pagar</button>
-        <div class="rc-marks" aria-label="Formas de pago"><span class="pm bizum">bizum</span><span class="pm visa">VISA</span><span class="pm mc"><i></i><i></i></span><span class="pm apay">Apple Pay</span><span class="pm gpay">G Pay</span></div>
-        <p class="rc-secure"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Pago protegido por la pasarela de BBVA (Redsys) con verificación de tu banco. No vemos los datos de tu tarjeta.</p>
+        <button class="rc-pay" id="rcPay" type="submit">Enviar solicitud por WhatsApp</button>
+        <p class="rc-secure"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span>Aún no pagas nada. Te confirmamos por WhatsApp y pagas por Bizum. ¿Sin WhatsApp? Llámanos al <a href="tel:+34653407966">653 40 79 66</a>.</span></p>
       </aside>
     </form>
     </div>
   </div>
 </section>
-<dialog class="rc-dlg" id="rcDlg" aria-label="Pago">
-  <div data-v="pg">
-    <p class="demo-tag">Pasarela de prueba · no se cobra nada</p>
-    <h3>Pagar <span id="pgAmt"></span></h3>
-    <p class="muted">Referencia <b id="pgRef"></b> · RK Market</p>
-    <div class="pg-m"><span>Bizum</span><span>Tarjeta</span><span>Apple Pay / Google Pay</span></div>
-    <p class="muted">En la web real aquí se abre la página segura del banco y confirmas con tu app.</p>
-    <div class="ctas"><button class="btn b-dark" data-act="ok">Simular pago aceptado</button><button class="btn b-line" data-act="ko">Simular pago rechazado</button></div>
-  </div>
-  <div data-v="ko" hidden>
-    <h3>El pago no se ha completado</h3>
-    <p class="muted">No se ha cobrado nada y no haremos la recarga. Puedes intentarlo de nuevo o escribirnos.</p>
-    <div class="ctas"><button class="btn b-dark" data-act="retry">Intentar otra vez</button><button class="btn b-line" data-act="close">Cerrar</button></div>
-  </div>
-  <div data-v="ok" hidden>
-    <div class="rc-ok"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div>
-    <h3>¡Pago recibido!</h3>
-    <p class="muted">Pedido <b id="okId"></b>. <span id="okWhen"></span></p>
-    <ol class="rc-steps" id="okSteps"></ol>
-    <details class="rc-shop"><summary>Así le llega el aviso a la tienda</summary><pre id="okShop"></pre><a class="btn b-wa sm" id="okShopWa" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Probar el aviso por WhatsApp</a></details>
-    <div class="ctas"><button class="btn b-line" data-act="done">Simular: la tienda marca la recarga como hecha</button></div>
-    <div id="okClient" hidden><p class="muted">Mensaje que recibe el cliente:</p><pre id="okClientTxt"></pre></div>
-    <div class="ctas"><button class="btn b-dark" data-act="close">Cerrar</button></div>
-  </div>
+<dialog class="rc-dlg" id="rcDlg" aria-label="Tu solicitud de recarga">
+  <div class="rc-ok"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div>
+  <h3>Tu solicitud está lista</h3>
+  <p class="muted">Pulsa el botón para mandárnosla por WhatsApp. <span id="okWhen"></span></p>
+  <ol class="rc-steps"><li class="done">Eliges tu recarga</li><li class="cur">Nos la mandas por WhatsApp</li><li>Te confirmamos y pagas por Bizum</li><li>Te la hacemos y te avisamos</li></ol>
+  <pre id="okShop"></pre>
+  <div class="ctas"><a class="btn b-wa" id="okShopWa" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Enviar por WhatsApp</a><a class="btn b-line" href="tel:+34653407966">Llamar al 653 40 79 66</a></div>
+  <div class="ctas"><button class="btn b-line sm" data-act="close">Cerrar</button></div>
 </dialog>
 <section id="sim" style="padding-top:0">
   <div class="wrap">

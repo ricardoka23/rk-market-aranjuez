@@ -14,8 +14,8 @@ const RK={
   {c:'HN',n:'Honduras',cur:'HNL',sym:'L',tz:'America/Tegucigalpa',city:'Tegucigalpa'},
   {c:'MA',n:'Marruecos',cur:'MAD',sym:'DH',tz:'Africa/Casablanca',city:'Casablanca'}
  ],
- /* Recarga online. demo:true = pago simulado, no se cobra nada. comision = lo que cobras por el servicio, en euros. */
- recarga:{demo:true,comision:0,importes:[5,10,15,20,25,30,50],min:5,max:100},
+ /* Recarga online (se pide por WhatsApp y se paga por Bizum). comision = lo que cobras por el servicio, en euros. */
+ recarga:{comision:0,importes:[5,10,15,20,25,30,50],min:5,max:100},
  /* Bonos de prepago (precios consultados el 15/12/2026; pueden cambiar).
     Formato: [GB, llamadas, precio €, duración]. Para cambiar uno, edita su línea. */
  bonosFecha:'15/12/2026',
