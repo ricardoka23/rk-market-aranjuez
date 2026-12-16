@@ -139,8 +139,9 @@ svc_cards = "".join(f'<a class="card svc spot rv" href="{h}"><div class="ph"><im
 page("index.html", "RK Market Aranjuez · Locutorio y productos latinos",
  "RK Market Aranjuez: envío de dinero (Western Union, MoneyGram, Ria), paquetería a Latinoamérica, productos latinos, cafetería, copistería y recargas. Calle Stuart 152.",
  "Página de inicio de RK Market, locutorio y tienda latina en Aranjuez, con calculadora de envío de dinero, cambio del día, escaparate de productos, accesos a cada servicio, opiniones y horario. Diseño claro y moderno.",
-f'''<section class="hero foto" id="inicio">
+f'''<section class="hero tienda" id="inicio">
   <i class="aura a1"></i><i class="aura a2"></i>
+  <div class="wrap sf-wrap"><figure class="storefront"><img src="img/fachada.jpg" alt="Fachada de RK Market Locutorio en la Calle Stuart 152, Aranjuez" fetchpriority="high"><figcaption><a href="{DIR}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></svg>Calle Stuart 152, Local 5 · Aranjuez</a></figcaption></figure></div>
   <div class="wrap">
     <div>
       <div class="chips"><span class="chip"><span class="pulse"></span><span class="status">L–S 9:30–22:00 · D 15:00–22:00</span></span><span class="chip"><span class="stars">★★★★★</span>5,0 · 169 opiniones</span></div>

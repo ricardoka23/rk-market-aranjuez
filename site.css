@@ -555,3 +555,13 @@ footer nav.lg a{color:var(--mut)}
 .hero.foto .chip{background:#fffffff2;backdrop-filter:blur(6px)}
 .hero.foto .calc{box-shadow:0 30px 70px -25px #0006}
 @media(max-width:920px){.hero.foto{background:var(--bg) url(img/fachada-vertical.jpg) center calc(90px - 39vw)/100% auto no-repeat;padding-top:calc(20.7vw + 130px)}.hero.foto::before{background:linear-gradient(180deg,rgba(247,246,243,.1) 0%,rgba(247,246,243,.15) calc(20.7vw + 80px),rgba(247,246,243,.9) calc(20.7vw + 150px),rgba(247,246,243,.95) 120vw,var(--bg) 170vw)}}
+
+/* FACHADA EN EL INICIO: foto nítida arriba para reconocer la tienda */
+.hero.tienda{padding-top:clamp(16px,2.5vw,28px)}
+.sf-wrap{display:block!important;margin-bottom:clamp(28px,4vw,56px)}
+.storefront{position:relative;margin:0;border-radius:clamp(20px,2.4vw,32px);overflow:hidden;aspect-ratio:21/8;max-height:480px;width:100%;box-shadow:0 40px 80px -40px #0007;background:#ddd}
+.storefront img{width:100%;height:100%;object-fit:cover;object-position:center 42%;display:block}
+.storefront figcaption{position:absolute;left:16px;bottom:16px}
+.storefront figcaption a{display:inline-flex;align-items:center;gap:8px;background:#fffffff2;backdrop-filter:blur(8px);border-radius:999px;padding:10px 16px;font:600 16px Geist,sans-serif;color:var(--ink);text-decoration:none;box-shadow:0 8px 20px -10px #0006}
+.storefront svg{width:18px;height:18px;color:var(--gold)}
+@media(max-width:700px){.storefront{aspect-ratio:16/10}.storefront figcaption{left:10px;bottom:10px}.storefront figcaption a{font-size:14px;padding:8px 12px}}
