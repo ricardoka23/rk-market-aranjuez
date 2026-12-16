@@ -20,9 +20,9 @@ const RK={
     Formato: [GB, llamadas, precio €, duración]. Para cambiar uno, edita su línea. */
  bonosFecha:'15/12/2026',
  bonos:{
-  'Movistar':[[60,'Ilimitadas',10,'28 días'],[240,'Ilimitadas',15,'28 días'],[300,'Ilimitadas',20,'28 días']],
+  'Movistar':[[60,'Ilimitadas',10,'28 días'],[260,'Ilimitadas',15,'28 días'],[300,'Ilimitadas',20,'28 días']],
   'Vodafone':[[100,'Ilimitadas',10,'28 días'],[270,'Ilimitadas',15,'28 días'],[330,'Ilimitadas',20,'28 días'],[380,'Ilimitadas',30,'28 días']],
-  'Orange':[[60,'Ilimitadas',10,'28 días'],[240,'Ilimitadas',15,'28 días'],[300,'Ilimitadas',20,'28 días']],
+  'Orange':[[60,'Ilimitadas',10,'28 días'],[260,'Ilimitadas',15,'28 días'],[300,'Ilimitadas',20,'28 días']],
   'Yoigo':[[25,'Ilimitadas',10,'30 días'],[50,'Ilimitadas',15,'30 días'],[100,'Ilimitadas',20,'30 días']],
   'DIGI':[[5,'100 min',3,'30 días'],[25,'100 min',5,'30 días'],[50,'Ilimitadas',7,'30 días'],[100,'Ilimitadas',10,'30 días'],[150,'Ilimitadas',12,'30 días'],[250,'Ilimitadas',15,'30 días']],
   'Lebara':[[7,'Ilimitadas',7,'28 días'],[100,'Ilimitadas',10,'28 días'],[250,'Ilimitadas',15,'28 días'],[300,'Ilimitadas',20,'28 días']],

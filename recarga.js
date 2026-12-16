@@ -10,7 +10,7 @@ const eur=v=>v.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDi
 const wa=t=>`https://wa.me/${RK.wa}?text=${encodeURIComponent(t)}`;
 
 /* operadores de España: el móvil tiene 9 cifras y empieza por 6 o 7 */
-const PA=[{c:'ES',n:'España',p:'34',len:9,re:/^[67]/,ops:['Movistar','Vodafone','Orange','Yoigo','DIGI','Lebara','Lycamobile','Llamaya','MásMóvil','Simyo','Pepephone']}];
+const PA=[{c:'ES',n:'España',p:'34',len:9,re:/^[67]/,ops:['Movistar','Vodafone','Orange','Yoigo','DIGI','Lebara','Lycamobile','Llamaya','MásMóvil','Simyo']}];
 /* color de cada operador para su icono (aproximado) */
 const COL={Movistar:'#019df4',Vodafone:'#e60000',Orange:'#ff7900',Yoigo:'#7c2d82',DIGI:'#1d3c8f',Lebara:'#0b2c66',Lycamobile:'#00539f','MásMóvil':'#f5c400',Simyo:'#ff6a00',Pepephone:'#e4003a',Lowi:'#ff4f9a',Jazztel:'#ffb400','Hits Mobile':'#e30613',O2:'#0019a5',Llamaya:'#f39200',Otro:'#6b6b6b'};
 const ini=o=>o==='Otro'?'+':o.replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ0-9 ]/g,'').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
