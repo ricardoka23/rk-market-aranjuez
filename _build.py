@@ -386,7 +386,7 @@ f'''{phero("Cafetería", 'Un buen café <span class="g">mientras esperas.</span>
 page("copisteria.html", "Copistería en Aranjuez · Impresión, fotocopias y currículums · RK Market",
  "Copistería en Aranjuez: impresión a color y en blanco y negro, fotocopias, escaneos, plastificados y currículums. Envía tu archivo por WhatsApp y recógelo impreso. RK Market, Calle Stuart 152.",
  "Página de la copistería de RK Market: servicios de impresión, fotocopias, escaneo, plastificado y currículum, con un formulario para encargar una impresión por WhatsApp y recogerla lista.",
-f'''{phero("Copistería", 'Imprime desde tu móvil <span class="g">y recógelo listo.</span>', "Mándanos el archivo por WhatsApp, dinos cuántas copias y cómo las quieres, y te avisamos cuando esté impreso.", "copisteria.jpg", "Impresora de la copistería de RK Market", '<a class="btn b-dark" href="#encargo">Encargar impresión</a>')}
+f'''{phero("Copistería", 'Imprime desde tu móvil <span class="g">y recógelo listo.</span>', "Mándanos el archivo por WhatsApp, dinos cuántas copias y cómo las quieres, y te avisamos cuando esté impreso.", "copisteria.jpg", "Fotocopiadoras de la copistería de RK Market", '<a class="btn b-dark" href="#encargo">Encargar impresión</a>')}
 <section>
   <div class="wrap">
     <div class="grid3">
