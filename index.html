@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RK Market Aranjuez · Locutorio y productos latinos</title>
+<meta name="claude:search" content="Página de inicio de RK Market, locutorio y tienda latina en Aranjuez, con calculadora de envío de dinero, cambio del día, escaparate de productos, accesos a cada servicio, opiniones y horario. Diseño claro y moderno.">
+<meta name="description" content="RK Market Aranjuez: envío de dinero (Western Union, MoneyGram, Ria), paquetería a Latinoamérica, productos latinos, cafetería, copistería y recargas. Calle Stuart 152.">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></symbol></svg>
+<header>
+  <div class="bar">
+    <a class="brand" href="index.html"><img src="img/logo.png" alt="Logo de RK Market">RK Market</a>
+    <nav class="mainnav" aria-label="Menú principal"><a href="index.html">Inicio</a><a href="envios-de-dinero.html">Envío de dinero</a><a href="paqueteria.html">Paquetería</a><a href="productos.html">Productos</a><a href="cafeteria.html">Cafetería</a><a href="copisteria.html">Copistería</a><a href="recargas.html">Recargas y SIM</a></nav>
+    <button class="menubtn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="btn b-dark" href="tel:+34653407966">Llamar</a>
+  </div>
+</header>
+<main>
+<section class="hero foto" id="inicio">
+  <i class="aura a1"></i><i class="aura a2"></i>
+  <div class="wrap">
+    <div>
+      <div class="chips"><span class="chip"><span class="pulse"></span><span class="status">L–S 9:30–22:00 · D 15:00–22:00</span></span><span class="chip"><span class="stars">★★★★★</span>5,0 · 169 opiniones</span></div>
+      <h1>Envía, compra y conecta con <span class="g">tu tierra</span>.</h1>
+      <p class="lead">El locutorio latino de Aranjuez. Envíos de dinero y paquetes, productos de tu país, cafetería, copistería y recargas, todo en un mismo sitio.</p>
+      <div class="ctas"><a class="btn b-dark" href="productos.html">Ver productos</a><a class="btn b-line" href="#visitanos">Cómo llegar</a></div>
+    </div>
+    <div class="card calc" id="cambio">
+      <div class="top"><h2>¿Cuánto llega?</h2><span class="tag" id="live">Cambio del día</span></div>
+      <div class="ctry" id="ctry" role="group" aria-label="País de destino"></div>
+      <div class="plat" id="plat" role="group" aria-label="Plataforma de envío"></div>
+      <div class="seg" id="seg" data-m="send" role="group" aria-label="Tipo de cálculo"><i></i><button id="mSend" aria-pressed="true">Yo envío</button><button id="mGet" aria-pressed="false">Quiero que reciban</button></div>
+      <label class="amt" for="amt"><input id="amt" type="number" inputmode="decimal" min="0" step="any" value="100" aria-label="Cantidad"><b id="amtCur">€</b></label>
+      <input type="range" id="rng" min="10" max="1000" step="10" value="100" aria-label="Deslizar cantidad">
+      <div class="quick" id="quick"></div>
+      <div class="res" aria-live="polite"><small id="outLbl">Reciben aprox.</small><strong id="outVal">—</strong><div class="alt" id="outAlt"></div></div>
+      <div class="cmp" id="cmp"></div>
+      <div class="rate"><span id="rateTxt">—</span><span id="rateDate"></span></div>
+      <a class="btn b-wa" id="calcWa" href="https://wa.me/34653407966"><svg><use href="#wa"/></svg>Pedir el cambio exacto</a>
+      <p class="note">Cifras solo orientativas, no son una oferta. Cada plataforma tiene su propio cambio y una comisión fija. El importe que vale es el que te damos en tienda y aparece en tu recibo antes de enviar.</p>
+    </div>
+  </div>
+</section>
+<div class="ticker" aria-label="Cambio del euro hoy"><div class="track" id="track"></div></div>
+<nav class="quick-actions wrap" aria-label="Accesos rápidos">
+  <a href="paqueteria.html#amazon"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg></div>¿Ya llegó mi paquete?</a>
+  <a href="envios-de-dinero.html#calculadora"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7h18v10H3z"/><circle cx="12" cy="12" r="2.5"/><path d="M6 10v4M18 10v4"/></svg></div>Cambio de hoy</a>
+  <a href="copisteria.html#encargo"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="1"/><path d="M6 14h12v7H6z"/></svg></div>Imprimir un documento</a>
+  <a href="productos.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.4a1 1 0 0 0 1 .8h9.7a1 1 0 0 0 1-.8L21 7H6"/></svg></div>¿Tenéis este producto?</a>
+  <a href="recargas.html#online"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>Recargar el móvil</a>
+  <a href="https://www.google.com/maps/dir/?api=1&destination=RK+Market+Locutorio+Calle+Stuart+152+Aranjuez"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 22s7-7.6 7-13a7 7 0 0 0-14 0c0 5.4 7 13 7 13Z"/><circle cx="12" cy="9" r="2.5"/></svg></div>Cómo llegar</a>
+</nav>
+<div class="show" aria-label="Escaparate de productos"><div class="rowp" id="show"></div></div>
+<section>
+  <div class="wrap">
+    <h2 class="rv">¿Qué necesitas <span class="g">hoy?</span></h2>
+    <div class="svcs"><a class="card svc spot rv" href="envios-de-dinero.html"><div class="ph"><img src="img/fachada-vertical.jpg" alt="" loading="lazy"></div><div class="tx"><h3>Envío de dinero</h3><p>Western Union, MoneyGram y Ria. Calcula cuánto llega antes de venir.</p><span class="go">Ver envío de dinero →</span></div></a><a class="card svc spot rv" href="paqueteria.html"><div class="ph"><img src="img/inpost.jpg" alt="" loading="lazy"></div><div class="tx"><h3>Paquetería</h3><p>Envíos a Latinoamérica y punto de recogida Amazon, InPost, GLS y Wallapop.</p><span class="go">Ver paquetería →</span></div></a><a class="card svc spot rv" href="productos.html"><div class="ph"><img src="img/estanteria2.jpg" alt="" loading="lazy"></div><div class="tx"><h3>Productos latinos</h3><p>Más de 80 productos de Venezuela, Colombia, Perú, Paraguay, Ecuador y más.</p><span class="go">Ver productos latinos →</span></div></a><a class="card svc spot rv" href="cafeteria.html"><div class="ph"><img src="img/cafe-1.jpg" alt="" loading="lazy"></div><div class="tx"><h3>Cafetería</h3><p>Café recién hecho y algo rico mientras haces tus gestiones.</p><span class="go">Ver cafetería →</span></div></a><a class="card svc spot rv" href="copisteria.html"><div class="ph"><img src="img/copisteria.jpg" alt="" loading="lazy"></div><div class="tx"><h3>Copistería</h3><p>Imprime desde tu móvil, fotocopias, escaneos, plastificados y currículums.</p><span class="go">Ver copistería →</span></div></a><a class="card svc spot rv" href="recargas.html"><div class="ph"><img src="img/fachada.jpg" alt="" loading="lazy"></div><div class="tx"><h3>Recargas y SIM</h3><p>Recarga online con bono de internet, SIM DIGI y tarjetas regalo.</p><span class="go">Ver recargas y sim →</span></div></a></div>
+  </div>
+</section>
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="chead rv"><h2>Lo más pedido</h2><a class="btn b-line" href="productos.html">Ver todo el catálogo</a></div>
+    <div class="cat" id="featured" style="margin-top:28px"></div>
+  </div>
+</section>
+<section id="tu-pais" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="rv">Hora y cambio <span class="g">en tu país.</span></h2>
+    <div class="ctabs" id="ctabs" role="tablist"></div>
+    <div class="cgrid"><div class="card now" id="now"></div><div class="card prods"><div class="ptop"><h3 id="ptitle">Productos</h3><a class="btn b-line sm" id="seeAll" href="productos.html">Ver todo</a></div><div class="mini" id="mini"></div></div></div>
+  </div>
+</section>
+<section id="opiniones" style="padding-top:0">
+  <div class="wrap">
+    <div class="revhead rv"><div class="score"><b>5,0</b><div><div class="stars" style="font-size:24px">★★★★★</div><span style="color:var(--mut)">169 opiniones en Google · datos del 15 dic 2026</span></div></div>
+    <div class="ctas"><a class="btn b-line" href="https://www.google.com/maps/search/?api=1&query=RK+Market+Locutorio+Calle+Stuart+152+Aranjuez">Ver todas en Google</a><a class="btn b-line" href="https://www.google.com/maps/search/?api=1&query=RK+Market+Locutorio+Calle+Stuart+152+Aranjuez">Déjanos tu opinión</a></div></div>
+    <div class="qs grid3" style="margin-top:30px">
+      <blockquote class="card box"><span class="stars">★★★★★</span><p style="font-size:20px;margin:10px 0">“Excelente atención, súper amables las chicas, los envíos los recomiendo 100x100.”</p><cite>Opinión en Google</cite></blockquote>
+      <blockquote class="card box"><span class="stars">★★★★★</span><p style="font-size:20px;margin:10px 0">“El local es precioso y encuentras muchísimas cosas latinas, especialmente venezolanas.”</p><cite>Lisseth A., Local Guide</cite></blockquote>
+      <blockquote class="card box"><span class="stars">★★★★★</span><p style="font-size:20px;margin:10px 0">“Es muy encantadora la dueña, súper amable, servicial, ¡y vende unos cafés!”</p><cite>Opinión en Google</cite></blockquote>
+    </div>
+  </div>
+</section>
+<section id="visitanos">
+  <div class="wrap">
+    <h2 class="rv">Ven a <span class="g">vernos.</span></h2>
+    <div class="visit">
+      <div class="card rv">
+        <table class="hours" id="hours"></table>
+        <p class="left" id="left"></p>
+        <div class="info">
+          <a href="https://www.google.com/maps/search/?api=1&query=RK+Market+Locutorio+Calle+Stuart+152+Aranjuez"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>Calle de Stuart, 152, Local 5, Aranjuez</a>
+          <a href="tel:+34653407966"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>653 40 79 66 · llamadas y WhatsApp</a>
+          <a href="https://www.instagram.com/rkmarket_aranjuez/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>@rkmarket_aranjuez</a>
+        </div>
+        <div class="ctas"><a class="btn b-dark" href="https://www.google.com/maps/dir/?api=1&destination=RK+Market+Locutorio+Calle+Stuart+152+Aranjuez">Cómo llegar</a><a class="btn b-line" href="https://www.google.com/maps/search/?api=1&query=RK+Market+Locutorio+Calle+Stuart+152+Aranjuez">Ver en Google</a></div>
+      </div>
+      <div class="card ph rv"><img src="img/fachada.jpg" alt="Fachada de RK Market en la Calle Stuart 152"></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="img/logo.png" alt="" width="36" height="36">RK Market Aranjuez</a>
+    <span>Calle Stuart 152, Local 5 · 653 40 79 66 · <span class="status">L–S 9:30–22:00 · D 15:00–22:00</span></span>
+    <nav class="lg" aria-label="Información legal"><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="cookies.html">Cookies</a><a href="condiciones.html">Condiciones de venta</a><a href="#" id="cfg">Configurar cookies</a></nav>
+    <p class="credit">Algunas fotos de producto: <a href="https://world.openfoodfacts.org" rel="noopener">Open Food Facts</a>, licencia <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" rel="noopener">CC BY-SA</a>.</p>
+  </div>
+</footer>
+<script src="data.js"></script>
+<script src="cambio.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+.DS_Store
+*.zip
+_backup*/
+capturas/
+index-v*.html
