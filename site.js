@@ -145,8 +145,32 @@ if($('ctabs')){$('ctabs').innerHTML=C.map((x,i)=>`<button role="tab" data-i="${i
  setInterval(()=>{const c=$('clk');if(c)c.textContent=tfmt(C[shown].tz,1)},1000)}
 
 /* escaparate y destacados */
-if($('show')){const sh=P.filter(p=>p.img&&!/^http/.test(p.img)).map(p=>`<button class="sc" data-open="${p.id}" aria-label="Ver ${esc(p.n)}"><img src="img/p/${p.img}.jpg" alt="" loading="lazy"><span>${flag(p.c)}${esc(p.n)}</span></button>`).join('');
- $('show').innerHTML=sh+sh.replace(/class="sc"/g,'class="sc" tabindex="-1" aria-hidden="true"')}
+if($('show')){const loc=P.filter(p=>p.img&&!/^http/.test(p.img));
+ /* escaparate variado: alterna países y prioriza los populares */
+ const by={};loc.sort((a,b)=>b.top-a.top).forEach(p=>(by[p.c]=by[p.c]||[]).push(p));
+ const mix=[];for(let i=0;mix.length<Math.min(40,loc.length);i++){let any=false;for(const k in by){if(by[k][i]){mix.push(by[k][i]);any=true}}if(!any)break}
+ const sh=mix.slice(0,40).map(p=>`<button class="sc" data-open="${p.id}" aria-label="Ver ${esc(p.n)}"><img src="img/p/${p.img}.jpg" alt="" loading="lazy" draggable="false"><span>${flag(p.c)}${esc(p.n)}</span></button>`).join('');
+ $('show').innerHTML=sh+sh.replace(/class="sc"/g,'class="sc" tabindex="-1" aria-hidden="true"');
+ /* se mueve solo, pero se puede arrastrar con el dedo o el ratón y con las flechas */
+ const S=$('showS'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;let pos=0,hold=0,last=0,hover=false,drag=null;
+ const half=()=>$('show').scrollWidth/2;
+ const wrap=()=>{const h=half();if(h<=0)return;if(S.scrollLeft>=h){S.scrollLeft-=h}else if(S.scrollLeft<=0){S.scrollLeft+=h}pos=S.scrollLeft};
+ const pause=ms=>{hold=performance.now()+ms};
+ S.addEventListener('scroll',()=>{if(Math.abs(S.scrollLeft-pos)>1){wrap();pos=S.scrollLeft}},{passive:true});
+ S.addEventListener('touchstart',()=>pause(1e9),{passive:true});
+ S.addEventListener('touchend',()=>{pause(2500);setTimeout(wrap,400)},{passive:true});
+ S.addEventListener('scrollend',wrap);
+ S.addEventListener('wheel',()=>pause(2500),{passive:true});
+ S.addEventListener('mouseenter',()=>hover=true);S.addEventListener('mouseleave',()=>{hover=false;drag=null});
+ S.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){drag={x:e.clientX,l:S.scrollLeft,m:false};pause(1e9)}});
+ addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>5)drag.m=true;S.scrollLeft=drag.l-dx;wrap()});
+ addEventListener('pointerup',()=>{if(drag){const m=drag.m;drag=null;pause(2500);if(m){S.addEventListener('click',e=>{e.stopPropagation();e.preventDefault()},{capture:true,once:true})}}});
+ const step=d=>{pause(4000);const h=half(),dist=Math.min(S.clientWidth*.8,600);if(d<0&&S.scrollLeft<dist+2)S.scrollLeft+=h;else if(d>0&&S.scrollLeft>=h)S.scrollLeft-=h;pos=S.scrollLeft;S.scrollTo({left:S.scrollLeft+d*dist,behavior:'smooth'})};
+ $('shPrev').onclick=()=>step(-1);$('shNext').onclick=()=>step(1);
+ S.scrollLeft=pos=1;
+ const tick=t=>{const dt=Math.min(t-(last||t),50);last=t;
+  if(!still&&!hover&&!drag&&t>hold&&!document.hidden){const h=half();pos+=dt*0.035;if(h>0&&pos>=h)pos-=h;S.scrollLeft=pos}
+  requestAnimationFrame(tick)};requestAnimationFrame(tick)}
 if($('featured'))$('featured').innerHTML=P.filter(p=>p.top&&p.img&&!/^http/.test(p.img)).slice(0,10).map(card).join('');
 
 /* catálogo */

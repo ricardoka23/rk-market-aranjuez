@@ -160,7 +160,7 @@ f'''<section class="hero foto" id="inicio">
   <a href="recargas.html#online">{ic("phone")}Recargar el móvil</a>
   <a href="{DIR}">{ic("pin")}Cómo llegar</a>
 </nav>
-<div class="show" aria-label="Escaparate de productos"><div class="rowp" id="show"></div></div>
+<div class="showw"><div class="show" id="showS" aria-label="Escaparate de productos"><div class="rowp" id="show"></div></div><button class="sh-nav prev" id="shPrev" aria-label="Productos anteriores">‹</button><button class="sh-nav next" id="shNext" aria-label="Más productos">›</button></div>
 <section>
   <div class="wrap">
     <h2 class="rv">¿Qué necesitas <span class="g">hoy?</span></h2>
@@ -420,7 +420,7 @@ f'''{phero("Copistería", 'Imprime desde tu móvil <span class="g">y recógelo l
 page("recargas.html", "Recargas y tarjetas SIM en Aranjuez · DIGI · RK Market",
  "Recarga tu móvil online con bono de internet, de todos los operadores de España. SIM DIGI y tarjetas regalo en RK Market, Calle Stuart 152, Aranjuez.",
  "Página de recargas de RK Market: recarga online con bono o saldo, y tarjetas SIM DIGI y tarjetas regalo en la tienda.",
-f'''{phero("Recargas y SIM", 'Tu móvil, <span class="g">siempre con internet.</span>', "Recarga tu bono de cualquier operador de España desde aquí, sin venir, o en la tienda. También tarjetas SIM DIGI y tarjetas regalo.", "fachada.jpg", "Escaparate de RK Market con DIGI", '<a class="btn b-dark" href="#online">Recargar ahora</a><a class="btn b-line" href="#sim">Comprar una SIM</a>')}
+f'''{phero("Recargas y SIM", 'Tu móvil, <span class="g">siempre con internet.</span>', "Recarga tu bono de cualquier operador de España desde aquí, sin venir, o en la tienda. También tarjetas SIM DIGI y tarjetas regalo.", "fachada.jpg", "Fachada de RK Market en la Calle Stuart", '<a class="btn b-dark" href="#online">Recargar ahora</a><a class="btn b-line" href="#sim">Comprar una SIM</a>')}
 <section id="online" class="rc-sec">
   <div class="wrap">
     <div class="rc-intro">
